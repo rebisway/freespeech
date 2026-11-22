@@ -869,15 +869,18 @@ public partial class ChatViewModel : ObservableObject
 	/// <summary>
 	/// The time under a message: "10:42" for mine, and for one received more than a minute after it was sent, both times
 	/// ("10:42 · received 10:57"; the send time carries its date when it is not the day of arrival). <paramref name="ts"/> is the sender's clock.
+	/// A message not from today also carries its date, so scrolling back does not show a bare time with no day to anchor it.
 	/// </summary>
 	internal static string TimeLabel(DateTime at, long ts, bool mine)
 	{
 		var received = at.ToLocalTime();
-		if (mine || ts <= 0 || ts > DateTime.MaxValue.Ticks) return received.ToString("HH:mm");
+		if (mine || ts <= 0 || ts > DateTime.MaxValue.Ticks) return DayTime(received);
 		var sent = new DateTime(ts, DateTimeKind.Utc).ToLocalTime();
-		if (sent >= received || received - sent < TimeSpan.FromMinutes(1)) return received.ToString("HH:mm");   // arrived at once (or the sender's clock is ahead)
-		return Loc.T("time_sent_received", sent.ToString(sent.Date == received.Date ? "HH:mm" : "dd/MM HH:mm"), received.ToString("HH:mm"));
+		if (sent >= received || received - sent < TimeSpan.FromMinutes(1)) return DayTime(received);   // arrived at once (or the sender's clock is ahead)
+		return Loc.T("time_sent_received", sent.ToString(sent.Date == received.Date ? "HH:mm" : "dd/MM HH:mm"), DayTime(received));
 	}
+
+	private static string DayTime(DateTime t) => t.Date == DateTime.Today ? t.ToString("HH:mm") : t.ToString("dd/MM HH:mm");
 
 	/// <summary>A picture itself, or the first frame of a video, when the file is here; null otherwise.</summary>
 	private static string? ThumbOf(AttachmentRecord rec)

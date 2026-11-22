@@ -484,7 +484,7 @@ public sealed partial class ChatViewModel : ObservableObject
 		return new ChatItem
 		{
 			Id = e.Id, At = e.At, IsMine = mine, Author = author, Text = fileRec == null ? PreviewText.FileLabel(e.Text) ?? e.Text : e.Text, Edited = e.Edited, State = e.State,
-			Time = e.At.ToLocalTime().ToString("HH:mm"), IsFile = fileRec != null, NeedsRefresh = fileRec == null ? PreviewText.FileLabel(e.Text) != null : fileRec.State != AttachmentState.Complete, FileStatus = FileStatusOf(e.Id), FileState = fileRec?.State,
+			Time = DayTime(e.At.ToLocalTime()), IsFile = fileRec != null, NeedsRefresh = fileRec == null ? PreviewText.FileLabel(e.Text) != null : fileRec.State != AttachmentState.Complete, FileStatus = FileStatusOf(e.Id), FileState = fileRec?.State,
 			ReadByPeer = Client.IsReadByPeer(conv, e), ReplyPreview = reply, ReplyThumb = replyThumb,
 			ImagePath = bitmap == null ? null : image, Image = bitmap, VideoPath = video, VideoName = fileRec?.Name ?? "", AudioPath = audio,
 			ShowAuthor = !mine && conv.Group != null,
@@ -493,6 +493,9 @@ public sealed partial class ChatViewModel : ObservableObject
 			ReactionsText = e.State is MessageState.Retracted ? "" : ReactionsOf(e.Id),
 		};
 	}
+
+	/// <summary>A message not from today also carries its date, so scrolling back does not show a bare time with no day to anchor it.</summary>
+	private static string DayTime(DateTime t) => t.Date == DateTime.Today ? t.ToString("HH:mm") : t.ToString("dd/MM HH:mm");
 
 	private static string Snippet(HistoryEntry e) => e.State switch
 	{
