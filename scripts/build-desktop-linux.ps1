@@ -11,7 +11,7 @@ $publish = Join-Path $root 'sources\deploy\desktop\publish-linux'
 $out = Join-Path $root 'sources\deploy\release\desktop-linux'
 dotnet publish sources\freespeech.desktop\FreeSpeech.Desktop.csproj -c Release -r linux-x64 --self-contained true "-p:Version=$Version" -p:DebugType=none -o $publish
 if ($LASTEXITCODE -ne 0) { throw 'publish failed' }
-$icon = Join-Path $root 'sources\freespeech.mobile\Rev2\AppIcon\appicon.png'
+$icon = Join-Path $root 'sources\freespeech.mobile\Resources\AppIcon\appicon.png'
 dotnet run scripts\pack-desktop-linux.cs -- $Version $publish $icon $out
 if ($LASTEXITCODE -ne 0) { throw 'packing failed' }
 Copy-Item sources\deploy\desktop\linux\install.sh, sources\deploy\desktop\linux\build-appimage.sh $out -Force
