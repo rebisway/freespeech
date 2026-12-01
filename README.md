@@ -45,6 +45,7 @@
 <li>Public servers, or your own</li>
 </ul>
 <h2>Repositories</h2>
+<p>This page presents the project; the code and its documentation are in the three repositories below.</p>
 <table>
 <tr><td><a href="https://github.com/rebisway/freespeech-common">freespeech-common</a></td><td>Protocol, documentation and shared library</td></tr>
 <tr><td><a href="https://github.com/rebisway/freespeech-server">freespeech-server</a></td><td>Servers, installation and administration</td></tr>

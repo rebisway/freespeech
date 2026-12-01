@@ -45,6 +45,7 @@
 <li>Serveurs publics, ou le vôtre</li>
 </ul>
 <h2>Les dépôts</h2>
+<p>Cette page présente le projet ; le code et sa documentation sont dans les trois dépôts suivants.</p>
 <table>
 <tr><td><a href="https://github.com/rebisway/freespeech-common">freespeech-common</a></td><td>Protocole, documentation et bibliothèque partagée</td></tr>
 <tr><td><a href="https://github.com/rebisway/freespeech-server">freespeech-server</a></td><td>Serveurs, installation et administration</td></tr>
